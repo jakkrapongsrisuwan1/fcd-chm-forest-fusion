@@ -11,16 +11,16 @@ Optical-only vegetation indices (such as NDVI or FCD) frequently misclassify den
 
 ```mermaid
 flowchart LR
-    A[AOI GeoJSON<br/>Chiang Mai] --> B{Execution Mode}
-    B -->|--mode stac| C[Planetary Computer STAC<br/>Sentinel-2 L2A · SCL Cloud Mask<br/>Remove BOA_ADD_OFFSET -1000]
-    B -->|--mode demo| D[Synthetic Chiang Mai<br/>S2 + CHM Demo Generator]
-    C --> E[Rikimaru FCD 10m<br/>AVI · BI · SI → VD · SSI → FCD<br/>OOM-Safe Windowed Processing]
+    A["AOI GeoJSON<br/>Chiang Mai"] --> B{"Execution Mode"}
+    B -->|--mode stac| C["Planetary Computer STAC<br/>Sentinel-2 L2A · SCL Cloud Mask<br/>Remove BOA_ADD_OFFSET -1000"]
+    B -->|--mode demo| D["Synthetic Chiang Mai<br/>S2 + CHM Demo Generator"]
+    C --> E["Rikimaru FCD 10m<br/>AVI · BI · SI → VD · SSI → FCD<br/>OOM-Safe Windowed Processing"]
     D --> E
-    F[External ETH CHM 10m<br/>GeoTIFF] --> G[Exact Pixel-Grid Alignment<br/>rasterio.warp Bilinear Snap]
-    E --> H[FCD × CHM Fusion Engine<br/>Filter False Positives: FCD≥20% & CHM<5m]
+    F["External ETH CHM 10m<br/>GeoTIFF"] --> G["Exact Pixel-Grid Alignment<br/>rasterio.warp Bilinear Snap"]
+    E --> H["FCD × CHM Fusion Engine<br/>Filter False Positives: FCD ≥ 20% & CHM < 5m"]
     G --> H
     D --> H
-    H --> I[Outputs<br/>Fused GeoTIFF · CSV (ha / Rai / km²)<br/>4-Panel Map · Benchmark JSON]
+    H --> I["Outputs<br/>Fused GeoTIFF · CSV (ha / Rai / km²)<br/>4-Panel Map · Benchmark JSON"]
 ```
 
 ---
