@@ -1,0 +1,16 @@
+# FCD x CHM Fusion Pipeline Configuration
+crs: "EPSG:32647"
+resolution_m: 10
+
+sentinel2:
+  collection: "sentinel-2-l2a"
+  start_date: "2025-11-01"
+  end_date: "2026-02-28"
+  max_cloud_cover: 15
+  boa_add_offset: 1000.0
+
+fusion_thresholds:
+  min_forest_height_m: 5.0   # FAO/DNP standard tree height threshold (>= 5m)
+  fcd_min_canopy_pct: 20.0   # Minimum canopy density to be considered vegetated
+  fcd_open_max_pct: 50.0     # Open Forest: 20-50%
+  fcd_moderate_max_pct: 75.0 # Moderately Dense Forest: 50-75%, Dense Forest: >75%

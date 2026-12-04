@@ -1,0 +1,24 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "ChiangMai_DoiSuthep_StudyZone",
+        "province": "Chiang Mai"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [98.8600, 18.7700],
+            [98.9100, 18.7700],
+            [98.9100, 18.8200],
+            [98.8600, 18.8200],
+            [98.8600, 18.7700]
+          ]
+        ]
+      }
+    }
+  ]
+}
